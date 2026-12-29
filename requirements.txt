@@ -1,0 +1,16 @@
+# Recommended environment: Python 3.10 with CUDA-enabled PyTorch.
+# Install torch and torchvision matching your CUDA runtime first from https://pytorch.org/get-started/locally/
+# Example (CUDA 12.1):
+#   pip install "torch>=2.1.0" "torchvision>=0.16.0" --index-url https://download.pytorch.org/whl/cu121
+
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+h5py>=3.8.0
+Pillow>=9.5.0
+ftfy
+regex
+tqdm
+git+https://github.com/openai/CLIP.git

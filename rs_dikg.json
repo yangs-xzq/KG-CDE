@@ -1,0 +1,1026 @@
+{
+  "version": "rs-dikg-v1.0",
+  "description": "Domain-Invariant Physics-Factorized Remote Sensing Knowledge Graph (RS-DIKG). Organizes universal land-cover/material/state/use concepts and physics-grounded spectral/spatial mechanisms with typed edges (hier, attr, conf) and class-agnostic sensor hardware observability tags.",
+  "concepts": [
+    {
+      "id": "c.vegetation",
+      "kind": "land_cover_super",
+      "text_en": "photosynthetic vegetation land cover with green plant foliage"
+    },
+    {
+      "id": "c.grass",
+      "kind": "land_cover",
+      "text_en": "herbaceous grass or meadow vegetation land cover"
+    },
+    {
+      "id": "c.tree",
+      "kind": "land_cover",
+      "text_en": "woody tree canopy vegetation land cover"
+    },
+    {
+      "id": "c.water",
+      "kind": "land_cover",
+      "text_en": "open water body surface"
+    },
+    {
+      "id": "c.impervious",
+      "kind": "land_cover_super",
+      "text_en": "man-made impervious urban surface built from mineral, asphalt, or roof materials"
+    },
+    {
+      "id": "c.building",
+      "kind": "physical_object",
+      "text_en": "urban building roof physical structure"
+    },
+    {
+      "id": "c.road",
+      "kind": "physical_object",
+      "text_en": "paved urban road transportation surface"
+    },
+    {
+      "id": "c.asphalt_mix",
+      "kind": "material",
+      "text_en": "coarse mineral-aggregate asphalt road pavement surface"
+    },
+    {
+      "id": "c.bitumen_binder",
+      "kind": "material",
+      "text_en": "pure dark bitumen waterproofing roofing membrane and tar sheet surface"
+    },
+    {
+      "id": "c.brick_paver",
+      "kind": "material",
+      "text_en": "clay brick or interlocking mineral block paver surface material"
+    },
+    {
+      "id": "c.bare_soil",
+      "kind": "land_cover",
+      "text_en": "exposed bare mineral soil surface without vegetation cover"
+    },
+    {
+      "id": "c.shadow_state",
+      "kind": "observation_state",
+      "text_en": "cast shadow illumination state where direct sunlight is blocked"
+    },
+    {
+      "id": "c.state_healthy",
+      "kind": "condition_state",
+      "text_en": "healthy vigorous vegetation physiological condition"
+    },
+    {
+      "id": "c.state_stressed",
+      "kind": "condition_state",
+      "text_en": "physiologically stressed or degraded vegetation condition"
+    },
+    {
+      "id": "c.use_residential",
+      "kind": "land_use",
+      "text_en": "residential housing urban land use"
+    },
+    {
+      "id": "c.use_nonresidential",
+      "kind": "land_use",
+      "text_en": "non-residential commercial or industrial building urban land use"
+    },
+    {
+      "id": "c.dense_urban",
+      "kind": "land_use",
+      "text_en": "continuous dense urban fabric with tightly packed buildings, paved streets, and mixed impervious mineral roofs"
+    },
+    {
+      "id": "c.mineral_surface",
+      "kind": "land_cover_super",
+      "text_en": "exposed non-vegetated geological mineral bedrock, quarry stone, gravel, or sand surface"
+    },
+    {
+      "id": "c.mineral_extraction",
+      "kind": "land_use",
+      "text_en": "open-pit mineral extraction site, quarry, or excavated bright bare rock and gravel pit"
+    },
+    {
+      "id": "c.arable_non_irrigated",
+      "kind": "land_cover",
+      "text_en": "non-irrigated rainfed arable cropland with dry tilled soil, harvested stubble, and seasonal crop fields"
+    },
+    {
+      "id": "c.orchard_crop",
+      "kind": "land_cover_super",
+      "text_en": "cultivated perennial tree orchard agricultural land cover with spaced woody rows over soil understory"
+    },
+    {
+      "id": "c.fruit_trees",
+      "kind": "land_cover",
+      "text_en": "cultivated fruit tree orchard with broad-leaved woody canopy and fertile moist understory"
+    },
+    {
+      "id": "c.olive_groves",
+      "kind": "land_cover",
+      "text_en": "Mediterranean olive grove with silvery-green evergreen canopy spaced over bright dry calcareous soil"
+    },
+    {
+      "id": "c.coniferous_forest",
+      "kind": "land_cover",
+      "text_en": "evergreen coniferous needleleaf forest canopy with dark low-albedo foliage"
+    },
+    {
+      "id": "c.sclerophyllous_veg",
+      "kind": "land_cover_super",
+      "text_en": "Mediterranean evergreen sclerophyllous shrubland and maquis vegetation with leathery drought-adapted leaves"
+    },
+    {
+      "id": "c.dense_sclerophyllous",
+      "kind": "land_cover",
+      "text_en": "dense closed-canopy sclerophyllous maquis shrubland with high woody cover and low soil exposure"
+    },
+    {
+      "id": "c.sparse_sclerophyllous",
+      "kind": "land_cover",
+      "text_en": "sparse open sclerophyllous shrubland mixing evergreen woody shrubs with exposed bright dry soil"
+    },
+    {
+      "id": "c.sparsely_vegetated",
+      "kind": "land_cover",
+      "text_en": "sparsely vegetated rocky hillside and degraded terrain dominated by exposed mineral soil with scattered dry scrub"
+    },
+    {
+      "id": "c.rock_sand",
+      "kind": "land_cover",
+      "text_en": "exposed bare bedrock, limestone outcrop, gravel, and bright mineral sand surface"
+    },
+    {
+      "id": "c.inland_water",
+      "kind": "land_cover",
+      "text_en": "deep open inland or offshore water body with very low visible and near-infrared reflectance"
+    },
+    {
+      "id": "c.coastal_water",
+      "kind": "land_cover",
+      "text_en": "shallow nearshore coastal sea water adjacent to shoreline with elevated visible bottom and sediment scattering"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "m.veg_chlorophyll_vis",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Green plant leaves show visible chlorophyll pigment absorption and green peak reflectance.",
+      "source": "USGS AVIRIS Vegetation Analysis (Kokaly/Clark); Thorp 2004"
+    },
+    {
+      "id": "m.veg_red_edge_nir",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Vegetation exhibits a sharp reflectance transition from visible red to near-infrared.",
+      "source": "Thorp 2004; USGS Plant Reflectance"
+    },
+    {
+      "id": "m.veg_vigor_high_nir",
+      "spectral_req": "NIR",
+      "spatial_req": "pixel",
+      "text_en": "Vigorous healthy vegetation canopy maintains strong near-infrared cellular scattering and deep red chlorophyll absorption.",
+      "source": "Bayat 2016; Sanches 2014"
+    },
+    {
+      "id": "m.veg_stress_pigment_shift",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Stressed vegetation shows altered chlorophyll absorption near 680 nm and shifted red-edge or near-infrared reflectance.",
+      "source": "Bayat 2016; Sanches 2014"
+    },
+    {
+      "id": "m.tree_crown_texture_shadow",
+      "spectral_req": "BROAD",
+      "spatial_req": "fine_texture",
+      "text_en": "Woody tree crowns exhibit coarse three-dimensional canopy texture, internal micro-shadows, and local brightness heterogeneity.",
+      "source": "Qian 2020; Ardila 2012"
+    },
+    {
+      "id": "m.grass_smooth_canopy",
+      "spectral_req": "BROAD",
+      "spatial_req": "fine_texture",
+      "text_en": "Herbaceous grass and meadows form lower-height canopies with smoother local spatial texture than woody tree crowns.",
+      "source": "Qian 2020"
+    },
+    {
+      "id": "m.water_nir_absorption",
+      "spectral_req": "NIR",
+      "spatial_req": "pixel",
+      "text_en": "Open water strongly absorbs near-infrared radiation, yielding much lower near-infrared than visible reflectance.",
+      "source": "USGS Aquatic Optics; Ma 2007"
+    },
+    {
+      "id": "m.water_constituent_vis",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Water visible reflectance is modulated by suspended solids, pigments, dissolved organic matter, and surface glint.",
+      "source": "Ma 2007; USGS Aquatic Optics"
+    },
+    {
+      "id": "m.urban_impervious_no_re",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Impervious urban materials lack a vegetation red-edge jump and show relatively flat or gradual mineral-hydrocarbon spectra.",
+      "source": "Herold 2004"
+    },
+    {
+      "id": "m.roof_road_material_overlap",
+      "spectral_req": "BROAD",
+      "spatial_req": "pixel",
+      "text_en": "Some urban roof and road paving materials share spectrally similar asphalt or mineral surfaces, requiring spatial context.",
+      "source": "Herold 2003; Herold 2004"
+    },
+    {
+      "id": "m.road_elongated_linear",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Visible urban road segments form elongated linear corridor geometry flanked by contrasting neighboring land covers.",
+      "source": "Maboudi 2016; Herold 2003"
+    },
+    {
+      "id": "m.urban_fine_residential",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Residential land use typically exhibits smaller-footprint buildings interspersed with neighborhood vegetation, yards, and fine spatial heterogeneity.",
+      "source": "FAO/USGS Land Use; Urban Spatial Context (RS 2016)"
+    },
+    {
+      "id": "m.urban_large_nonres",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Non-residential commercial or industrial buildings typically form larger contiguous roof structures with homogeneous impervious surroundings.",
+      "source": "FAO/USGS Land Use; Urban Spatial Context (RS 2016)"
+    },
+    {
+      "id": "m.asphalt_mineral_aggregate",
+      "spectral_req": "BROAD",
+      "spatial_req": "pixel",
+      "text_en": "Coarse mineral-aggregate road pavement produces grey speckled stone reflectance with moderate visible brightness",
+      "source": "FHWA; AAPTP; Herold 2003/2004"
+    },
+    {
+      "id": "m.bitumen_dark_hydrocarbon",
+      "spectral_req": "BROAD",
+      "spatial_req": "pixel",
+      "text_en": "Pure dark bitumen waterproofing roof membrane exhibits very low visible albedo with smooth featureless dark tar reflectance",
+      "source": "AAPTP; Herold 2004"
+    },
+    {
+      "id": "m.brick_iron_oxide_vis",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Clay brick and mineral paver surfaces display characteristic reddish iron-oxide visible spectral slopes and blocky urban paving patterns.",
+      "source": "Herold 2004; Ohio Urban Materials Library 2017"
+    },
+    {
+      "id": "m.soil_mineral_continuum",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Exposed bare soil exhibits a smooth, gradually rising visible-to-near-infrared mineral reflectance continuum without a sharp vegetation red edge.",
+      "source": "Liu 2004"
+    },
+    {
+      "id": "m.soil_moisture_swir_shift",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Soil reflectance varies with surface moisture and water absorption bands, with strongest sensitivity in near- and short-wave infrared.",
+      "source": "Liu 2002; Liu 2004"
+    },
+    {
+      "id": "m.shadow_diffuse_blue_shift",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Under cast shadow, direct sunlight is blocked while diffuse skylight dominates shorter visible wavelengths, shifting relative spectral shape.",
+      "source": "Zhang 2020"
+    },
+    {
+      "id": "m.shadow_penumbra_boundary",
+      "spectral_req": "BROAD",
+      "spatial_req": "fine_texture",
+      "text_en": "Shadowed regions sit adjacent to tall occluding objects and exhibit sharp illumination contrast and partial penumbra boundaries.",
+      "source": "Zhang 2020"
+    },
+    {
+      "id": "m.urban_mixed_pixel_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Dense urban settlements at moderate satellite resolution exhibit mixed roof, asphalt, and concrete spectra with moderate SWIR brightness and muted vegetation red edge.",
+      "source": "Herold 2004; Karantzalos 2018"
+    },
+    {
+      "id": "m.urban_compact_patch",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Dense urban fabric forms compact built-up spatial clusters with elevated local spectral-albedo heterogeneity contrasting against surrounding rural land.",
+      "source": "CORINE Land Cover; Herold 2003"
+    },
+    {
+      "id": "m.mineral_high_albedo_flat_re",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Exposed bare bedrock, quarry stone, and mineral sand exhibit very high visible-to-SWIR albedo and a flat vegetation-free red-edge profile.",
+      "source": "Clark 1999; USGS Mineral Spectral Library"
+    },
+    {
+      "id": "m.quarry_high_albedo_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Excavated mineral extraction pits and quarries display exceptionally bright visible and short-wave infrared mineral reflectance with carbonate or clay absorption near 2.2 to 2.3 micrometers.",
+      "source": "Clark 1999; USGS Mineral Spectral Library"
+    },
+    {
+      "id": "m.quarry_excavation_patch",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Mineral extraction sites form sharply bounded, high-albedo bare excavation patches with steep brightness transitions to surrounding vegetation.",
+      "source": "CORINE Land Cover; Karantzalos 2018"
+    },
+    {
+      "id": "m.arable_cellulose_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Dry non-irrigated arable cropland and harvested stubble exhibit high SWIR1 reflectance and ligno-cellulose absorption features near 2.1 micrometers over exposed tilled soil.",
+      "source": "Daughtry 2001; Nagler 2003"
+    },
+    {
+      "id": "m.arable_field_geometry",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Arable agricultural land occurs in contiguous cultivated parcels with uniform intra-field soil-crop texture.",
+      "source": "CORINE Land Cover"
+    },
+    {
+      "id": "m.orchard_soil_veg_mix",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Spaced perennial tree orchards mix woody foliage red-edge reflectance with exposed inter-row mineral soil continuum at satellite pixel scale.",
+      "source": "Zarco-Tejada 2004; Karantzalos 2018"
+    },
+    {
+      "id": "m.fruit_canopy_water_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Broad-leaved fruit tree orchards maintain higher near-infrared leaf scattering and stronger leaf-water absorption in short-wave infrared than dry scrub or olive groves.",
+      "source": "Ceccato 2001; USGS Vegetation Library"
+    },
+    {
+      "id": "m.olive_silvery_soil_mix",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Mediterranean olive groves combine silvery-green waxy foliage with bright dry calcareous understory, yielding moderate red-edge rise and elevated SWIR reflectance.",
+      "source": "Gomez 2011; Karantzalos 2018"
+    },
+    {
+      "id": "m.conifer_dark_swir_absorb",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Coniferous needleleaf forests exhibit very low visible albedo, deep canopy light trapping, and strong short-wave infrared water absorption.",
+      "source": "Roberts 2004; USGS Conifer Spectra"
+    },
+    {
+      "id": "m.sclerophyll_waxy_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Evergreen sclerophyllous maquis shrubs exhibit moderate near-infrared reflectance with characteristic leathery-leaf lignin and water absorption across SWIR bands.",
+      "source": "Serrano 2002; Mediterranean Maquis Hyperspectral"
+    },
+    {
+      "id": "m.dense_maquis_low_soil",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Dense closed sclerophyllous maquis strongly suppresses soil background, producing darker visible brightness, low SWIR reflectance, and pronounced red-edge contrast.",
+      "source": "Serrano 2002; Karantzalos 2018"
+    },
+    {
+      "id": "m.sparse_maquis_soil_mix",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Sparse open sclerophyllous shrubland blends dark evergreen shrub patches with bright dry bare soil, raising visible and SWIR reflectance above dense maquis.",
+      "source": "Okin 2001; Karantzalos 2018"
+    },
+    {
+      "id": "m.sparse_veg_soil_dominated",
+      "spectral_req": "VNIR_RE",
+      "spatial_req": "pixel",
+      "text_en": "Sparsely vegetated terrain is dominated by bright bare mineral soil with only weak residual chlorophyll absorption and faint red-edge inflection.",
+      "source": "Okin 2001; Asner 2002"
+    },
+    {
+      "id": "m.rock_sand_carbonate_swir",
+      "spectral_req": "SWIR",
+      "spatial_req": "pixel",
+      "text_en": "Exposed bare limestone rock and mineral sand display very high visible-to-NIR albedo, flat vegetation-free red edge, and mineral carbonate absorption in SWIR2.",
+      "source": "Clark 1999; USGS Rock/Mineral Library"
+    },
+    {
+      "id": "m.deep_water_low_vis",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Deep clear open water absorbs nearly all red, near-infrared, and short-wave infrared radiation, retaining minimal dark blue-green reflectance.",
+      "source": "Mobley 1994; USGS Aquatic Optics"
+    },
+    {
+      "id": "m.coastal_shallow_vis_scatter",
+      "spectral_req": "VIS",
+      "spatial_req": "pixel",
+      "text_en": "Shallow coastal water exhibits elevated blue-green visible reflectance from seabed reflection and suspended coastal sediments while maintaining strong NIR-SWIR absorption.",
+      "source": "Lee 1998; Mobley 1994"
+    },
+    {
+      "id": "m.coastal_shoreline_context",
+      "spectral_req": "BROAD",
+      "spatial_req": "context_patch",
+      "text_en": "Coastal water lies immediately adjacent to land shorelines, creating sharp land-water spectral and albedo boundaries within the local spatial neighborhood.",
+      "source": "CORINE Land Cover; Karantzalos 2018"
+    }
+  ],
+  "edges": {
+    "hier": [
+      [
+        "c.grass",
+        "c.vegetation"
+      ],
+      [
+        "c.tree",
+        "c.vegetation"
+      ],
+      [
+        "c.building",
+        "c.impervious"
+      ],
+      [
+        "c.road",
+        "c.impervious"
+      ],
+      [
+        "c.asphalt_mix",
+        "c.impervious"
+      ],
+      [
+        "c.bitumen_binder",
+        "c.impervious"
+      ],
+      [
+        "c.brick_paver",
+        "c.impervious"
+      ],
+      [
+        "c.dense_urban",
+        "c.impervious"
+      ],
+      [
+        "c.mineral_extraction",
+        "c.mineral_surface"
+      ],
+      [
+        "c.arable_non_irrigated",
+        "c.bare_soil"
+      ],
+      [
+        "c.orchard_crop",
+        "c.vegetation"
+      ],
+      [
+        "c.fruit_trees",
+        "c.orchard_crop"
+      ],
+      [
+        "c.olive_groves",
+        "c.orchard_crop"
+      ],
+      [
+        "c.coniferous_forest",
+        "c.tree"
+      ],
+      [
+        "c.sclerophyllous_veg",
+        "c.vegetation"
+      ],
+      [
+        "c.dense_sclerophyllous",
+        "c.sclerophyllous_veg"
+      ],
+      [
+        "c.sparse_sclerophyllous",
+        "c.sclerophyllous_veg"
+      ],
+      [
+        "c.sparsely_vegetated",
+        "c.bare_soil"
+      ],
+      [
+        "c.rock_sand",
+        "c.mineral_surface"
+      ],
+      [
+        "c.inland_water",
+        "c.water"
+      ],
+      [
+        "c.coastal_water",
+        "c.water"
+      ]
+    ],
+    "attr": [
+      [
+        "c.vegetation",
+        "m.veg_chlorophyll_vis"
+      ],
+      [
+        "c.vegetation",
+        "m.veg_red_edge_nir"
+      ],
+      [
+        "c.state_healthy",
+        "m.veg_vigor_high_nir"
+      ],
+      [
+        "c.state_stressed",
+        "m.veg_stress_pigment_shift"
+      ],
+      [
+        "c.tree",
+        "m.tree_crown_texture_shadow"
+      ],
+      [
+        "c.grass",
+        "m.grass_smooth_canopy"
+      ],
+      [
+        "c.water",
+        "m.water_nir_absorption"
+      ],
+      [
+        "c.water",
+        "m.water_constituent_vis"
+      ],
+      [
+        "c.impervious",
+        "m.urban_impervious_no_re"
+      ],
+      [
+        "c.building",
+        "m.roof_road_material_overlap"
+      ],
+      [
+        "c.road",
+        "m.roof_road_material_overlap"
+      ],
+      [
+        "c.road",
+        "m.road_elongated_linear"
+      ],
+      [
+        "c.use_residential",
+        "m.urban_fine_residential"
+      ],
+      [
+        "c.use_nonresidential",
+        "m.urban_large_nonres"
+      ],
+      [
+        "c.asphalt_mix",
+        "m.asphalt_mineral_aggregate"
+      ],
+      [
+        "c.bitumen_binder",
+        "m.bitumen_dark_hydrocarbon"
+      ],
+      [
+        "c.brick_paver",
+        "m.brick_iron_oxide_vis"
+      ],
+      [
+        "c.bare_soil",
+        "m.soil_mineral_continuum"
+      ],
+      [
+        "c.bare_soil",
+        "m.soil_moisture_swir_shift"
+      ],
+      [
+        "c.shadow_state",
+        "m.shadow_diffuse_blue_shift"
+      ],
+      [
+        "c.shadow_state",
+        "m.shadow_penumbra_boundary"
+      ],
+      [
+        "c.dense_urban",
+        "m.urban_mixed_pixel_swir"
+      ],
+      [
+        "c.dense_urban",
+        "m.urban_compact_patch"
+      ],
+      [
+        "c.mineral_surface",
+        "m.mineral_high_albedo_flat_re"
+      ],
+      [
+        "c.mineral_extraction",
+        "m.quarry_high_albedo_swir"
+      ],
+      [
+        "c.mineral_extraction",
+        "m.quarry_excavation_patch"
+      ],
+      [
+        "c.arable_non_irrigated",
+        "m.arable_cellulose_swir"
+      ],
+      [
+        "c.arable_non_irrigated",
+        "m.arable_field_geometry"
+      ],
+      [
+        "c.orchard_crop",
+        "m.orchard_soil_veg_mix"
+      ],
+      [
+        "c.fruit_trees",
+        "m.fruit_canopy_water_swir"
+      ],
+      [
+        "c.olive_groves",
+        "m.olive_silvery_soil_mix"
+      ],
+      [
+        "c.coniferous_forest",
+        "m.conifer_dark_swir_absorb"
+      ],
+      [
+        "c.sclerophyllous_veg",
+        "m.sclerophyll_waxy_swir"
+      ],
+      [
+        "c.dense_sclerophyllous",
+        "m.dense_maquis_low_soil"
+      ],
+      [
+        "c.sparse_sclerophyllous",
+        "m.sparse_maquis_soil_mix"
+      ],
+      [
+        "c.sparsely_vegetated",
+        "m.sparse_veg_soil_dominated"
+      ],
+      [
+        "c.rock_sand",
+        "m.rock_sand_carbonate_swir"
+      ],
+      [
+        "c.inland_water",
+        "m.deep_water_low_vis"
+      ],
+      [
+        "c.coastal_water",
+        "m.coastal_shallow_vis_scatter"
+      ],
+      [
+        "c.coastal_water",
+        "m.coastal_shoreline_context"
+      ]
+    ],
+    "conf": [
+      [
+        "c.state_healthy",
+        "c.state_stressed"
+      ],
+      [
+        "c.grass",
+        "c.tree"
+      ],
+      [
+        "c.use_residential",
+        "c.use_nonresidential"
+      ],
+      [
+        "c.building",
+        "c.road"
+      ],
+      [
+        "c.asphalt_mix",
+        "c.bitumen_binder"
+      ],
+      [
+        "c.asphalt_mix",
+        "c.brick_paver"
+      ],
+      [
+        "c.water",
+        "c.shadow_state"
+      ],
+      [
+        "c.bare_soil",
+        "c.brick_paver"
+      ],
+      [
+        "c.dense_urban",
+        "c.sparsely_vegetated"
+      ],
+      [
+        "c.olive_groves",
+        "c.sparse_sclerophyllous"
+      ],
+      [
+        "c.dense_sclerophyllous",
+        "c.sparse_sclerophyllous"
+      ],
+      [
+        "c.dense_sclerophyllous",
+        "c.coniferous_forest"
+      ],
+      [
+        "c.dense_sclerophyllous",
+        "c.fruit_trees"
+      ],
+      [
+        "c.mineral_extraction",
+        "c.rock_sand"
+      ],
+      [
+        "c.arable_non_irrigated",
+        "c.sparsely_vegetated"
+      ],
+      [
+        "c.sparse_sclerophyllous",
+        "c.sparsely_vegetated"
+      ],
+      [
+        "c.rock_sand",
+        "c.sparsely_vegetated"
+      ],
+      [
+        "c.olive_groves",
+        "c.dense_sclerophyllous"
+      ],
+      [
+        "c.olive_groves",
+        "c.fruit_trees"
+      ],
+      [
+        "c.inland_water",
+        "c.coastal_water"
+      ]
+    ]
+  },
+  "task_bindings": {
+    "houston": {
+      "sensor_metadata": {
+        "sensor_name": "CASI-1500 (Houston 2013 Source)",
+        "wl_min_um": 0.38,
+        "wl_max_um": 1.05,
+        "gsd_m": 2.5,
+        "n_bands": 48
+      },
+      "short_names": [
+        "GrassH",
+        "GrassS",
+        "Trees",
+        "Water",
+        "ResBld",
+        "NonRes",
+        "Road"
+      ],
+      "no_water_idx": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "classes": [
+        {
+          "name": "Grass healthy",
+          "concepts": [
+            "c.grass",
+            "c.state_healthy"
+          ]
+        },
+        {
+          "name": "Grass stressed",
+          "concepts": [
+            "c.grass",
+            "c.state_stressed"
+          ]
+        },
+        {
+          "name": "Trees",
+          "concepts": [
+            "c.tree"
+          ]
+        },
+        {
+          "name": "Water",
+          "concepts": [
+            "c.water"
+          ]
+        },
+        {
+          "name": "Residential buildings",
+          "concepts": [
+            "c.building",
+            "c.use_residential"
+          ]
+        },
+        {
+          "name": "Non-residential buildings",
+          "concepts": [
+            "c.building",
+            "c.use_nonresidential"
+          ]
+        },
+        {
+          "name": "Road",
+          "concepts": [
+            "c.road"
+          ]
+        }
+      ]
+    },
+    "pavia": {
+      "sensor_metadata": {
+        "sensor_name": "ROSIS-03 (Pavia University Source)",
+        "wl_min_um": 0.43,
+        "wl_max_um": 0.86,
+        "gsd_m": 1.3,
+        "n_bands": 102
+      },
+      "short_names": [
+        "Trees",
+        "Asphlt",
+        "Bricks",
+        "Bitumn",
+        "Shadow",
+        "Meadow",
+        "BSoil"
+      ],
+      "no_water_idx": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "classes": [
+        {
+          "name": "Trees",
+          "concepts": [
+            "c.tree"
+          ]
+        },
+        {
+          "name": "Asphalt",
+          "concepts": [
+            "c.asphalt_mix"
+          ]
+        },
+        {
+          "name": "Self-Blocking Bricks",
+          "concepts": [
+            "c.brick_paver"
+          ]
+        },
+        {
+          "name": "Bitumen",
+          "concepts": [
+            "c.bitumen_binder"
+          ]
+        },
+        {
+          "name": "Shadows",
+          "concepts": [
+            "c.shadow_state"
+          ]
+        },
+        {
+          "name": "Meadows",
+          "concepts": [
+            "c.grass"
+          ]
+        },
+        {
+          "name": "Bare Soil",
+          "concepts": [
+            "c.bare_soil"
+          ]
+        }
+      ]
+    },
+    "hyrank": {
+      "sensor_metadata": {
+        "sensor_name": "EO-1 Hyperion (HyRANK Dioni Source)",
+        "wl_min_um": 0.40,
+        "wl_max_um": 2.50,
+        "gsd_m": 30.0,
+        "n_bands": 176
+      },
+      "short_names": [
+        "DenseUrb",
+        "MinExtr",
+        "Arable",
+        "FruitTr",
+        "OliveGrv",
+        "ConifFor",
+        "DenseScl",
+        "SparseScl",
+        "SparseVeg",
+        "RockSand",
+        "Water",
+        "CoastWat"
+      ],
+      "no_water_idx": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "classes": [
+        {
+          "name": "Dense urban fabric",
+          "concepts": [
+            "c.dense_urban"
+          ]
+        },
+        {
+          "name": "Mineral extraction sites",
+          "concepts": [
+            "c.mineral_extraction"
+          ]
+        },
+        {
+          "name": "Non-irrigated arable land",
+          "concepts": [
+            "c.arable_non_irrigated"
+          ]
+        },
+        {
+          "name": "Fruit trees",
+          "concepts": [
+            "c.fruit_trees"
+          ]
+        },
+        {
+          "name": "Olive groves",
+          "concepts": [
+            "c.olive_groves"
+          ]
+        },
+        {
+          "name": "Coniferous forest",
+          "concepts": [
+            "c.coniferous_forest"
+          ]
+        },
+        {
+          "name": "Dense sclerophyllous vegetation",
+          "concepts": [
+            "c.dense_sclerophyllous"
+          ]
+        },
+        {
+          "name": "Sparse sclerophyllous vegetation",
+          "concepts": [
+            "c.sparse_sclerophyllous"
+          ]
+        },
+        {
+          "name": "Sparsely vegetated areas",
+          "concepts": [
+            "c.sparsely_vegetated"
+          ]
+        },
+        {
+          "name": "Rocks and sand",
+          "concepts": [
+            "c.rock_sand"
+          ]
+        },
+        {
+          "name": "Water",
+          "concepts": [
+            "c.inland_water"
+          ]
+        },
+        {
+          "name": "Coastal water",
+          "concepts": [
+            "c.coastal_water"
+          ]
+        }
+      ]
+    }
+  }
+}
