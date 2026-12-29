@@ -6,6 +6,16 @@ Official PyTorch implementation of **KG-CDE** (Knowledge-Guided Causal Disentang
 
 Single-source cross-scene HSI classification trains a model solely on one labeled source scene and evaluates it on an unseen target scene acquired under different illumination, atmospheric, or sensor conditions. KG-CDE aims to improve cross-scene generalization without accessing target-domain data during training, using target imagery and labels exclusively for final evaluation in `evaluate_target.py`.
 
+## Framework
+
+<p align="center">
+  <img src="assets/framework.png" width="100%">
+</p>
+
+<p align="center">
+  <em>Overall architecture of KG-CDE.</em>
+</p>
+
 ## Method
 
 KG-CDE builds a domain-invariant remote sensing knowledge graph from land-cover concepts and spectral-spatial mechanisms, encoded with a frozen CLIP text encoder (`ViT-B/32`). On top of a 3D spectral-spatial backbone, the model grounds visual appearance and scale-invariant relational cues in the knowledge graph to refine intermediate representations and combine a fixed prototype classifier with a knowledge-aligned semantic head. During training only, knowledge-guided counterfactual feature expansion perturbs domain-sensitive features to strengthen invariance, while inference adds no auxiliary perturbation overhead.
