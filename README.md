@@ -82,3 +82,7 @@ Replace `--dataset`, paths, and filenames accordingly for Pavia or HyRANK. Resul
 ## Citation
 
 This manuscript is currently under review. Citation details and a BibTeX entry will be added upon formal publication.
+
+## Contact
+For questions or inquiries, please contact:
+Email: vo1cee@163.com
